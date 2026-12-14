@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "Custom CSS Studio",
+  "version": "0.1.0",
+  "minimum_chrome_version": "116",
+  "description": "Edit and preview local, per-site CSS with IntelliSense and suggestions from the current page.",
+  "permissions": [
+    "storage",
+    "scripting",
+    "sidePanel",
+    "activeTab"
+  ],
+  "optional_host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Custom CSS Studio"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; worker-src 'self'; connect-src 'self'; base-uri 'none';"
+  }
+}

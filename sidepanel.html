@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Custom CSS Studio</title>
+</head>
+<body>
+  <header>
+    <div class="row brand">
+      <img src="./icons/32.png" alt="" width="24" height="24">
+      <h1>Custom CSS Studio</h1>
+      <button id="manage" class="icon" aria-label="Manage sites" title="Manage sites" data-icon="sites"></button>
+      <button id="settings" class="icon" aria-label="Settings" title="Settings" data-icon="settings"></button>
+    </div>
+    <div class="site">
+      <div class="row">
+        <span id="origin" dir="ltr">Connecting…</span>
+        <label id="switch" hidden><input type="checkbox" id="enabled" role="switch" aria-label="Site CSS"><span>On</span></label>
+      </div>
+      <div class="state" role="status"><span id="access">Loading</span><span id="status"></span></div>
+    </div>
+  </header>
+  <div id="notice" role="alert" hidden><span></span><button class="icon" aria-label="Dismiss" data-icon="close"></button></div>
+  <section id="conflict" hidden>
+    <strong>Saved CSS changed</strong>
+    <p id="revision"></p>
+    <div class="actions"><button id="reload">Reload saved</button><button id="overwrite">Overwrite saved</button></div>
+  </section>
+  <main id="blocked">
+    <div class="lock" data-icon="shield"></div>
+    <h2 id="heading">Connecting to this tab…</h2>
+    <p id="description"></p>
+    <button id="grant" class="primary" hidden>Grant access</button>
+    <button id="retry" hidden>Retry</button>
+  </main>
+  <main id="workspace" hidden>
+    <div class="tools">
+      <div class="row">
+        <button id="pick" data-icon="pick" aria-label="Pick element"><span>Pick</span></button>
+        <button id="refresh" data-icon="refresh">Refresh DOM</button>
+        <button id="format" data-icon="format">Format</button>
+      </div>
+      <div class="row checks">
+        <label><input id="live" type="checkbox">Live Preview</label>
+        <label title="Commit edits to every matching tab after one second"><input id="auto" type="checkbox">Auto-save CSS</label>
+      </div>
+    </div>
+    <div id="applied" role="status"></div>
+    <div id="editor"></div>
+    <div class="row strip">
+      <strong>CSS</strong><span id="diagnostics" aria-live="polite"></span>
+      <button id="undo" class="icon" data-icon="undo" title="Undo" aria-label="Undo"></button>
+      <button id="redo" class="icon" data-icon="redo" title="Redo" aria-label="Redo"></button>
+      <button id="find" class="icon" data-icon="find" title="Find" aria-label="Find"></button>
+    </div>
+    <div class="row savebar"><button id="revert" data-icon="undo">Revert draft</button><button class="primary" id="save" title="Save (Ctrl+S)" data-icon="save">Save</button></div>
+  </main>
+  <footer class="row">
+    <button id="import" data-icon="import">Import</button>
+    <button id="export" data-icon="export">Export</button>
+    <button id="help" class="icon" data-icon="help" title="CSS help" aria-label="CSS help"></button>
+  </footer>
+  <dialog id="preferences" aria-labelledby="pref-title">
+    <h2 id="pref-title">Editor settings</h2>
+    <label>Theme<select id="theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+    <label>Font size<select id="font"></select></label>
+    <label><input id="wrap" type="checkbox">Word wrap</label>
+    <label><input id="preview-setting" type="checkbox">Live Preview</label>
+    <p>Preview edits in the current document only.</p>
+    <label><input id="autosave-setting" type="checkbox">Auto-save CSS</label>
+    <p>After one second of inactivity, save edits and update every tab with this exact origin.</p>
+    <div class="actions"><button class="primary" data-close>Done</button></div>
+  </dialog>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <h2 id="guide-title">Working with CSS</h2>
+    <p>Press Ctrl+Space for suggestions, Ctrl+F to find text and Ctrl+S to save. On Mac, use ⌘ for Find and Save.</p>
+    <p>Styles apply to the top page at this exact origin. Page rules can override ordinary user styles. Check selector specificity and order, or try <code>!important</code>.</p>
+    <pre>body {
+  outline: 4px solid tomato !important;
+}</pre>
+    <p>Drafts stay local. Save updates all matching tabs. The site switch controls saved rules. Use Manage sites to delete a rule or revoke access.</p>
+    <p>Use trusted CSS only. External resources can make network requests. CSS can hide warnings or change forms.</p>
+    <div class="actions"><button class="primary" data-close>Close</button></div>
+  </dialog>
+  <script type="module" src="/src/sidepanel/main.ts"></script>
+</body></html>
